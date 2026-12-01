@@ -6,6 +6,8 @@ All notable changes to this project are listed here. Versions follow
 
 ## [Unreleased]
 
+- Added [`beautifulmcp`](https://github.com/Facta-Dev/beautifulmcp) as the fourteenth implementation; the series now reads fourteen implementations in the README and routing rule. The kit count stays thirteen.
+
 - Documented the pre-code design contract ([`PLAYBOOK_BLUEPRINT.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_BLUEPRINT.md)) in the routing rule and README; corrected the series count to thirteen.
 
 ### Added
