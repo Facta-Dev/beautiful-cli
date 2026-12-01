@@ -38,7 +38,7 @@ instruction-budget tooling. The shared contracts (`PLAYBOOK_URLS.md`,
 `PLAYBOOK_TESTS.md`, `PLAYBOOK_SECURITY.md`, `PLAYBOOK_AUDIT.md`,
 `PLAYBOOK_CLAUDE_CODE.md`) apply across the series.
 
-This repository is one of the fourteen implementations of the single playbook
+This repository is one of the fifteen implementations of the single playbook
 set (the **1:n** series: `ai-coding-playbook` is the 1, the Beautiful
 repositories are the n). It implements `PLAYBOOK_CLI.md`; the playbook governs this
 repository, and implementation gaps are reported upstream. The rule is in
@@ -271,6 +271,7 @@ rule without a source and a failing example is a preference, not a rule. See
 Beautiful CLI is part of the Beautiful series for the facta playbooks:
 [beautiful-j2ee](https://github.com/Facta-Dev/beautiful-j2ee),
 [beautifulandroid](https://github.com/Facta-Dev/beautifulandroid),
+[beautifuldevops](https://github.com/Facta-Dev/beautifuldevops),
 [beautifulelectron](https://github.com/Facta-Dev/beautifulelectron),
 [beautifulextension](https://github.com/Facta-Dev/beautifulextension),
 [beautifulgo](https://github.com/Facta-Dev/beautifulgo),
