@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "beautifulcli — Async Delivery Sequence (command → core → stream)",
+    "title": "beautiful-cli — Async Delivery Sequence (command → core → stream)",
     "quality_profile": "showcase",
     "output": "outbox-sequence.sequence.html"
   },

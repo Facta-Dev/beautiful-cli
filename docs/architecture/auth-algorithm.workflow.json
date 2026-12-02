@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "beautifulcli — Credential & Trust Algorithm",
+    "title": "beautiful-cli — Credential & Trust Algorithm",
     "quality_profile": "showcase",
     "output": "auth-algorithm.workflow.html"
   },

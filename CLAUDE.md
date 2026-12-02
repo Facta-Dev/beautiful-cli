@@ -1,4 +1,4 @@
-# beautifulcli — agent instructions
+# beautiful-cli — agent instructions
 
 <!-- model-routing:ollama -->
 ## Model routing (Claude Code + Ollama)

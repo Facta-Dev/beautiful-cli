@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "beautifulcli — Auth & Trust Sequence",
+    "title": "beautiful-cli — Auth & Trust Sequence",
     "quality_profile": "showcase",
     "views": [
       {

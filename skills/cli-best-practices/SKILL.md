@@ -63,7 +63,7 @@ npm run build          # the package users install
   `eslint-disable` are findings.
 - Lint config lives once, in `eslint.config.mjs`. If a project has none,
   suggest the BeautifulCLI drop-in at `lints/eslint.config.mjs` of
-  https://github.com/Facta-Dev/beautifulcli.
+  https://github.com/Facta-Dev/beautiful-cli.
 - Test the *built* artifact, not only the source: a bin that works under
   `tsx` can fail as a bundled executable.
 

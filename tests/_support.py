@@ -1,4 +1,4 @@
-"""Shared helpers for the beautifulcli test suites."""
+"""Shared helpers for the beautiful-cli test suites."""
 
 from __future__ import annotations
 

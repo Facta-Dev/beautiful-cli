@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "beautifulcli — Async Delivery: request pipeline & event stream",
+    "title": "beautiful-cli — Async Delivery: request pipeline & event stream",
     "quality_profile": "showcase",
     "output": "outbox-algorithm.workflow.html"
   },

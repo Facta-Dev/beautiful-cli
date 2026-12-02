@@ -21,7 +21,7 @@ MARKER_RE = re.compile(r"^// expect:([\w@./-]+(?:\s*,\s*[\w@./-]+)*)\s*$")
 
 # The rules the config pins on top of the typescript-eslint presets. Preset
 # rules stay enforced too, but they arrive with the preset (the counterpart of
-# beautifulrust's clippy `all`/`pedantic` groups) and take no markers.
+# beautiful-rust's clippy `all`/`pedantic` groups) and take no markers.
 EXPLICIT_RULES = frozenset({
     "no-console",
     "no-restricted-imports",

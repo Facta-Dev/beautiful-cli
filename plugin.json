@@ -7,8 +7,8 @@
     "name": "Facta-Dev",
     "url": "https://github.com/Facta-Dev"
   },
-  "homepage": "https://github.com/Facta-Dev/beautifulcli",
-  "repository": "https://github.com/Facta-Dev/beautifulcli",
+  "homepage": "https://github.com/Facta-Dev/beautiful-cli",
+  "repository": "https://github.com/Facta-Dev/beautiful-cli",
   "license": "MIT",
   "keywords": [
     "best-practices",
@@ -37,9 +37,9 @@
           "Review CLIs with cited rules",
           "Port scripts and legacy CLIs with the same behavior"
         ],
-        "websiteURL": "https://github.com/Facta-Dev/beautifulcli",
-        "supportURL": "https://github.com/Facta-Dev/beautifulcli/issues",
-        "privacyPolicyURL": "https://github.com/Facta-Dev/beautifulcli/blob/main/PRIVACY.md",
+        "websiteURL": "https://github.com/Facta-Dev/beautiful-cli",
+        "supportURL": "https://github.com/Facta-Dev/beautiful-cli/issues",
+        "privacyPolicyURL": "https://github.com/Facta-Dev/beautiful-cli/blob/main/PRIVACY.md",
         "defaultPrompt": [
           "Review this CLI's exit codes and output paths",
           "Port this bash script to a structured TypeScript CLI",

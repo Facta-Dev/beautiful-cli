@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "dataflow",
   "meta": {
-    "title": "beautifulcli — Dataflow: config, secrets and the wire",
+    "title": "beautiful-cli — Dataflow: config, secrets and the wire",
     "quality_profile": "showcase",
     "output": "database-dataflow.dataflow.html"
   },
