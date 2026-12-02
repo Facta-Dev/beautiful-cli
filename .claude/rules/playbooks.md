@@ -17,6 +17,7 @@ the always-on instruction set stays inside the harness budget.
   and cross-playbook invariants (`§3` is the constitution).
 - [`PLAYBOOK_FRONTEND.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_FRONTEND.md) — the shared architecture contract.
 - [`PLAYBOOK_CLI.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_CLI.md) — the CLI/TUI contract this repo implements.
+- [`PLAYBOOK_BLUEPRINT.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_BLUEPRINT.md) — the pre-code design contract this repository builds from.
 - [`PLAYBOOK_SECURITY.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_SECURITY.md) — shared contract.
 - [`PLAYBOOK_TESTS.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_TESTS.md) — shared contract.
 - [`PLAYBOOK_URLS.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_URLS.md) — shared contract.
@@ -28,9 +29,9 @@ The set is split into `_PART<n>` files where needed; `PLAYBOOK_MASTER.md` and
 
 ## Cross-repo relationship (1:n)
 
-The playbook set is one contract with twelve implementations. The **1** is
+The playbook set is one contract with fifteen implementations. The **1** is
 [`ai-coding-playbook`](https://github.com/Facta-Dev/ai-coding-playbook); the
-**n** are the twelve Beautiful repositories. This repository is one of the n
+**n** are the fifteen Beautiful repositories. This repository is one of the n
 and implements [`PLAYBOOK_CLI.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_CLI.md).
 
 - **n → 1**: this repo implements the contract; it never redefines it. The

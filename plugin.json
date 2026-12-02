@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "beautiful-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Write, review, port, and enforce idiomatic cross-platform CLI and TUI tools on TypeScript + Node: three skills distilled from the facta CLI handbook, the POSIX CLI conventions, and the Ink documentation, plus a drop-in eslint config.",
   "author": {
     "name": "Facta-Dev",

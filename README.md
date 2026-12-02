@@ -30,19 +30,21 @@ These skills are the runnable, machine-checked enforcement of the
 [`PLAYBOOK_MASTER.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_MASTER.md) — the catalog, precedence and
 cross-playbook invariants — then read
 [`PLAYBOOK_CLI.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_CLI.md) for this stack, and use this repository as
-the worked example. The set has the master plus twenty platform playbooks,
-split into `_PART<n>` files where needed; the repository also ships twelve
-runnable kits (Go, Rust, Node.js, Python, Java, extension, desktop, React
+the worked example. The set has the master plus the platform playbooks indexed in the playbook set's README §3,
+split into `_PART<n>` files where needed; the repository also ships thirteen
+runnable kits (Go, Rust, Node.js, Python, Java, extension, desktop, desktop-electron, React
 Native, Android, iOS, frontend, CLI), the model-routing guide and the
 instruction-budget tooling. The shared contracts (`PLAYBOOK_URLS.md`,
 `PLAYBOOK_TESTS.md`, `PLAYBOOK_SECURITY.md`, `PLAYBOOK_AUDIT.md`,
 `PLAYBOOK_CLAUDE_CODE.md`) apply across the series.
 
-This repository is one of the twelve implementations of the single playbook
+This repository is one of the fifteen implementations of the single playbook
 set (the **1:n** series: `ai-coding-playbook` is the 1, the Beautiful
 repositories are the n). It implements `PLAYBOOK_CLI.md`; the playbook governs this
 repository, and implementation gaps are reported upstream. The rule is in
 [`PLAYBOOK_MASTER_PART3.md` §12](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_MASTER_PART3.md).
+
+Before this repository's build, review or port skills run, a system or change is designed under [`PLAYBOOK_BLUEPRINT.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_BLUEPRINT.md): the user-scope `blueprint` skill interviews, locks the stack, and hands off a self-contained bundle naming this repository as the implementation.
 
 
 ## Why
@@ -269,9 +271,12 @@ rule without a source and a failing example is a preference, not a rule. See
 Beautiful CLI is part of the Beautiful series for the facta playbooks:
 [beautiful-j2ee](https://github.com/Facta-Dev/beautiful-j2ee),
 [beautifulandroid](https://github.com/Facta-Dev/beautifulandroid),
+[beautifuldevops](https://github.com/Facta-Dev/beautifuldevops),
+[beautifulelectron](https://github.com/Facta-Dev/beautifulelectron),
 [beautifulextension](https://github.com/Facta-Dev/beautifulextension),
 [beautifulgo](https://github.com/Facta-Dev/beautifulgo),
 [beautifulios](https://github.com/Facta-Dev/beautifulios),
+[beautifulmcp](https://github.com/Facta-Dev/beautifulmcp),
 [beautifulnodejs](https://github.com/Facta-Dev/beautifulnodejs),
 [beautifulpython](https://github.com/Facta-Dev/beautifulpython),
 [beautifulqt](https://github.com/Facta-Dev/beautifulqt),
