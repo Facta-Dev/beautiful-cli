@@ -11,8 +11,8 @@ teach coding agents to write, review, port, and enforce idiomatic
 - **`cli-best-practices`** loads whenever an agent writes or changes a CLI,
   and steers it toward a headless core, a stable exit-code contract and a
   safe terminal.
-- **`cli-review`** reviews existing code — a command, parser, output path,
-  TUI, or diff — and writes a prioritized report where every finding cites the
+- **`cli-review`** reviews existing code (a command, parser, output path,
+  TUI, or diff) and writes a prioritized report where every finding cites the
   rule it breaks and shows the fix.
 - **`cli-port`** ports shell scripts, Click/Typer/cobra/commander CLIs, or a
   web flow to a structured TypeScript CLI with the same behavior, porting the
@@ -27,8 +27,8 @@ and any other agent that reads the Agent Skills format.
 
 These skills are the runnable, machine-checked enforcement of the
 [facta playbooks](https://github.com/Facta-Dev/ai-coding-playbook). Start with
-[`PLAYBOOK_MASTER.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_MASTER.md) — the catalog, precedence and
-cross-playbook invariants — then read
+[`PLAYBOOK_MASTER.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_MASTER.md) (the catalog, precedence and
+cross-playbook invariants), then read
 [`PLAYBOOK_CLI.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_CLI.md) for this stack, and use this repository as
 the worked example. The set has the master plus the platform playbooks indexed in the playbook set's README §3,
 split into `_PART<n>` files where needed; the repository also ships thirteen
@@ -231,25 +231,29 @@ examples/
   review-cli.md         a full worked review
 docs/
   architecture/        eight Archify diagrams (C4, slices, auth,
-                       outbox, dataflow, lifecycle) + their index
+                       outbox, dataflow, lifecycle) + their index + SVG exports
 ```
 
 ## Architecture diagrams
 
 The repository ships eight [Archify](https://github.com/tt-a1i/archify) diagrams under
-[`docs/architecture/`](docs/architecture/README.md), each a standalone HTML page you can
-open, explore and share.
+[`docs/architecture/`](docs/architecture/README.md): each is a standalone HTML page you
+can open, explore and share, with a static SVG export next to it.
 
-| Diagram | What it shows |
-|---|---|
-| [c4-containers](docs/architecture/c4-containers.html) | The caller, the command, the headless core, the SDK, the API and the local stores |
-| [services-slices](docs/architecture/services-slices.architecture.html) | The layer topology and the lint walls between command, core, SDK and ports |
-| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | The credential algorithm: precedence, the keystore, refresh and the 401/403 split |
-| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | The async pipeline: event stream, backpressure, bounded retry and exit code |
-| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | One authenticated request end to end, including the refresh-once path |
-| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | The async trace in time: command → core → streamed events → envelope |
-| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | Config, secrets, state, the wire and the two output channels |
-| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | Parse → validate → execute → render → exit, with the failure endings |
+<p align="center">
+  <img src="docs/architecture/c4-containers.svg" alt="C4 container diagram of Beautiful CLI: the caller, the command, the headless core, the SdkClient, the product API, the local state directories, the OS keystore and the stdout/stderr surfaces, framed with the build and quality gates" width="680">
+</p>
+
+| Diagram | SVG | What it shows |
+|---|---|---|
+| [c4-containers](docs/architecture/c4-containers.html) | [svg](docs/architecture/c4-containers.svg) | Container view: caller → command → core → `SdkClient` → product API, with the local state directories, the OS keystore and the stdout/stderr surfaces, plus the build/run/quality gates |
+| [services-slices](docs/architecture/services-slices.architecture.html) | [svg](docs/architecture/services-slices.architecture.svg) | Layer topology: command/UI, the headless core use case, the typed SDK and the ports (`ConfigPort`, `SecretStorePort`, `Clock`, `Reporter`), with the lint walls that keep the domain free of process, terminal and network code |
+| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | [svg](docs/architecture/auth-algorithm.workflow.svg) | The credential and trust algorithm: flag/env/config precedence, `SecretStorePort` over the OS keystore, token refresh, the 401/403 split and the sign-out wipe |
+| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | [svg](docs/architecture/outbox-algorithm.workflow.svg) | The async delivery path: the command pipeline, the event stream, backpressure, retry with a bound and the exit code that reports a partial failure |
+| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | [svg](docs/architecture/auth-sequence.sequence.svg) | One authenticated request end to end: resolve the credential, call the SDK, refresh once on 401, map the error envelope and print the result |
+| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | [svg](docs/architecture/outbox-sequence.sequence.svg) | The async trace in time: command → core → streamed events → final envelope, with the interrupt and the flush on exit |
+| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | [svg](docs/architecture/database-dataflow.dataflow.svg) | Where local state and results go: config, secrets and state directories on one side, the SDK and API on the wire, and stdout/stderr as the two output channels |
+| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | [svg](docs/architecture/runtime-lifecycle.lifecycle.svg) | Process runtime states: parse → validate → execute → render → exit, with the usage error, the interrupted run, the bounded retry and the success/partial-failure endings |
 
 ## Sources
 
@@ -286,4 +290,4 @@ Beautiful CLI is part of the Beautiful series for the facta playbooks:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
