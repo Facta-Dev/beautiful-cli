@@ -14,3 +14,4 @@ CLAUDE.local.md
 graphify-out/
 *.pyc
 *.pyo
+.claude/.costs.json.*
