@@ -7,11 +7,12 @@
 #   graphify update <root>     when graphify-out/graph.json exists (AST-only,
 #                              no LLM; 600s cap — the same budget graphify's
 #                              own post-commit hook uses)
-# Debounce: 2s settle window, then per-repo flock so a burst of edits
+# Debounce: per-repo lock first (a mkdir lock dir is atomic and portable —
+# macOS ships no flock), then a 2s settle window, so a burst of edits
 # coalesces into one sync; a sync blocked by a still-running previous one is
 # picked up by the next edit (eventual consistency per repo).
-# ponytail: per-repo flock file (~/.cache-style hash of the repo root); a
-# shared per-repo daemon/queue is the upgrade if cross-repo bursts become hot.
+# ponytail: mkdir lock dir (hashed repo root under /tmp); a shared per-repo
+# daemon/queue is the upgrade if cross-repo bursts become hot.
 set -u
 input=$(cat)
 c=$(printf '%s' "$input" | python3 -c 'import json,sys
@@ -20,9 +21,30 @@ except Exception: pass' 2>/dev/null)
 [ -n "$c" ] && [ -d "$c" ] || exit 0
 root=$(git -C "$c" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -z "$root" ] && exit 0
+
+# Portable repo hash (Linux ships md5sum, macOS ships md5).
+if command -v md5sum >/dev/null 2>&1; then
+  lock="/tmp/knowledge-sync-$(printf '%s' "$root" | md5sum | cut -d' ' -f1).d"
+else
+  lock="/tmp/knowledge-sync-$(printf '%s' "$root" | md5 -q).d"
+fi
+
 (
-  nohup flock -n "/tmp/knowledge-sync-$(printf '%s' "$root" | md5sum | cut -d' ' -f1).lock" \
-    bash -c 'd="$1"; sleep 2; if [ -d "$d/.codegraph" ]; then timeout 120 codegraph sync -q "$d" >/dev/null 2>&1; fi; if [ -f "$d/graphify-out/graph.json" ]; then timeout 600 graphify update "$d" >/dev/null 2>&1; fi' \
-    bash "$root" >/dev/null 2>&1 &
+  nohup bash -c '
+    d="$1"; lock="$2"
+    mkdir "$lock" 2>/dev/null || exit 0
+    trap "rmdir \"$lock\" 2>/dev/null" EXIT
+    sleep 2
+    run_bounded() {
+      secs="$1"; shift
+      if command -v timeout >/dev/null 2>&1; then
+        timeout "$secs" "$@"
+      else
+        perl -e "alarm shift; exec @ARGV" "$secs" "$@"
+      fi
+    }
+    if [ -d "$d/.codegraph" ]; then run_bounded 120 codegraph sync -q "$d" >/dev/null 2>&1; fi
+    if [ -f "$d/graphify-out/graph.json" ]; then run_bounded 600 graphify update "$d" >/dev/null 2>&1; fi
+  ' bash "$root" "$lock" >/dev/null 2>&1 &
 ) 2>/dev/null
 exit 0

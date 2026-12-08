@@ -24,6 +24,7 @@ except Exception: pass' 2>/dev/null)
 root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -z "$root" ] && exit 0
 CLAUDE_STOP_PAYLOAD="$input" python3 - "$root" <<'PY' || true
+import fcntl
 import json
 import os
 import sys
@@ -80,26 +81,30 @@ for path in files:
     except Exception:
         continue
     for turn in turns:
-        model = turn.get("model") or "?"
-        entry = models.setdefault(model, empty())
-        entry["turns"] += 1
-        entry["input_tokens"] += turn["tokens"].get("input", 0)
-        entry["output_tokens"] += turn["tokens"].get("output", 0)
-        entry["cache_read_tokens"] += turn["tokens"].get("cache_read", 0)
-        entry["cache_write_tokens"] += (
-            turn["tokens"].get("cache_write_5m", 0) + turn["tokens"].get("cache_write_1h", 0)
-        )
-        entry["total_tokens"] = (
-            entry["input_tokens"] + entry["output_tokens"]
-            + entry["cache_read_tokens"] + entry["cache_write_tokens"]
-        )
         try:
-            cost = prices.cost(model, turn["tokens"], turn.get("timestamp"),
-                               fast=bool(turn.get("fast")))
+            model = turn.get("model") or "?"
+            tokens = turn.get("tokens") or {}
+            entry = models.setdefault(model, empty())
+            entry["turns"] += 1
+            entry["input_tokens"] += tokens.get("input", 0)
+            entry["output_tokens"] += tokens.get("output", 0)
+            entry["cache_read_tokens"] += tokens.get("cache_read", 0)
+            entry["cache_write_tokens"] += (
+                tokens.get("cache_write_5m", 0) + tokens.get("cache_write_1h", 0)
+            )
+            entry["total_tokens"] = (
+                entry["input_tokens"] + entry["output_tokens"]
+                + entry["cache_read_tokens"] + entry["cache_write_tokens"]
+            )
+            try:
+                cost = prices.cost(model, tokens, turn.get("timestamp"),
+                                   fast=bool(turn.get("fast")))
+            except Exception:
+                cost = None
+            if cost is not None:
+                entry["cost_usd"] += cost
         except Exception:
-            cost = None
-        if cost is not None:
-            entry["cost_usd"] += cost
+            continue
 
 if not models:
     sys.exit(0)
@@ -108,6 +113,11 @@ for entry in models.values():
     entry["cost_usd"] = round(entry["cost_usd"], 6)
 
 out = root / ".claude" / "costs.json"
+out.parent.mkdir(parents=True, exist_ok=True)
+# Serialize concurrent Stop hooks: each run read-modify-writes the same
+# state file, so an unlocked merge loses updates (last writer wins).
+lock = open(out.with_name(".costs.lock"), "a")
+fcntl.flock(lock, fcntl.LOCK_EX)
 state = {}
 if out.is_file():
     try:

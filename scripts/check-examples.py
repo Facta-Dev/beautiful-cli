@@ -62,7 +62,7 @@ FORBIDDEN_MODULES = (
 )
 FORBIDDEN_PREFIXES = ("@/tui/", "@/commands/", "@/sdk/")
 FORBIDDEN_IMPORT_RE = re.compile(
-    r"""(?:\bimport\s+(?:type\s+)?(?:[\w*{},\s]+?\bfrom\b\s*)?|require\s*\(\s*|import\s*\(\s*)["']([@.\w][\w@./-]*)["']"""
+    r"""(?:\bimport\s+(?:type\s+)?(?:[\w*{},\s]+?\bfrom\b\s*)?|require\s*\(\s*|import\s*\(\s*|\bexport\s+(?:\*|\{[\w*{},\s]*\})\s+from\s*)["']([@.\w][\w@./-]*)["']"""
 )
 # tsconfig for the generated project. Unused locals are allowed: fragments are
 # excerpts, and the docs they come from are not lint targets.
@@ -390,7 +390,7 @@ def check_brackets(code: str) -> Optional[str]:
                 escaped = True
             elif ch == quote:
                 quote = None
-            previous, escaped = ch, False
+            previous = ch
             continue
         if previous == "/" and ch == "/":
             line_comment = True

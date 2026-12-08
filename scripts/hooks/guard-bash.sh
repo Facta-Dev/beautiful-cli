@@ -67,9 +67,16 @@ if has 'chmod[[:space:]]+-R[[:space:]]+777'; then
   exit 2
 fi
 
-# dd writing straight to a device node
-if has 'dd[[:space:]][^|;]*of=/dev/'; then
+# dd writing straight to a device node (harmless sinks are allowed: null,
+# zero, full, random, urandom, stdout, stderr, stdin, fd/, tty, pts/).
+if has 'dd[[:space:]][^|;]*of=/dev/' && ! has 'dd[[:space:]][^|;]*of=/dev/(null|zero|full|random|urandom|stdout|stderr|stdin|fd/|tty|pts/)'; then
   echo "guard-bash: BLOCKED — dd of=/dev/* overwrites a raw device." >&2
+  exit 2
+fi
+
+# rm -rf /tmp/.. (or /var/tmp/..) resolves to a real root, escaping the temp dir.
+if has "${RM_RF}${Q}"'/(tmp|var/tmp)/\.\.'; then
+  echo "guard-bash: BLOCKED — rm -rf escaping /tmp or /var/tmp via '..'." >&2
   exit 2
 fi
 
@@ -87,8 +94,8 @@ if has 'git[[:space:]]+push[[:space:]]' && has '\-\-force-with-lease'; then
 fi
 
 # Destructive SQL outside migrations/tests context.
-if has_i '(drop[[:space:]]+table|truncate)' && ! has '(migrations/|tests/)'; then
-  echo "guard-bash: WARN — DROP TABLE/TRUNCATE outside a migrations/ or tests/ path." >&2
+if has_i '(drop[[:space:]]+table|truncate[[:space:]]+table)' && ! has '(migrations/|tests/)'; then
+  echo "guard-bash: WARN — DROP TABLE/TRUNCATE TABLE outside a migrations/ or tests/ path." >&2
 fi
 
 exit 0

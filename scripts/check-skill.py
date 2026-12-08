@@ -244,8 +244,6 @@ class YamlParser:
                 chunks.append("")
                 self.i += 1
                 continue
-            if self._is_empty(line) and line.lstrip().startswith("#") and content_indent is None:
-                break
             ind = self._indent(line)
             if ind <= key_indent:
                 break
