@@ -23,6 +23,10 @@ teach coding agents to write, review, port, and enforce idiomatic
 They work with Claude Code, OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI,
 and any other agent that reads the Agent Skills format.
 
+### Changelog
+
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the registry sweep reads the series as twenty-one implementations, adding beautiful-devops-cli, beautiful-devops-extension and beautiful-devops-mobile to the sibling roster.
+
 ## The playbooks
 
 These skills are the runnable, machine-checked enforcement of the
