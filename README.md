@@ -25,7 +25,7 @@ and any other agent that reads the Agent Skills format.
 
 ### Changelog
 
-Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the registry sweep reads the series as twenty-one implementations, adding beautiful-devops-cli, beautiful-devops-extension and beautiful-devops-mobile to the sibling roster.
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the registry sweep reads the series as twenty-one implementations, adding beautiful-devops-cli, beautiful-devops-extension and beautiful-devops-mobile to the sibling roster, and the reviewer kit gains `cli-ergonomics-reviewer` — a Facta-Dev customization of the ei2 `specialist-engineering` methodology that audits a command's human-facing ergonomics.
 
 ## The playbooks
 
@@ -71,7 +71,10 @@ Beautiful CLI is the contract that catches those before review.
 This repo carries the `cli` kit plane from
 [`ai-coding-playbook`](https://github.com/Facta-Dev/ai-coding-playbook):
 `.claude/agents`, `.claude/skills`, `.claude/commands`, and the
-`model-routing:ollama` block in `CLAUDE.md`.
+`model-routing:ollama` block in `CLAUDE.md`. Some agents in this pack are
+Facta-Dev customizations of ei2 methodology agents
+(https://facta.dev/products/ei2), used under their MIT license; the provenance
+per agent is recorded in `.claude/agents/*/CREDITS.md`.
 
 Verify or repair the wiring from the playbook checkout:
 

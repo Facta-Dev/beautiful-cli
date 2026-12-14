@@ -6,6 +6,19 @@ All notable changes to this project are listed here. Versions follow
 
 ## 2026-12-14
 
+### Added
+
+- Added [`cli-ergonomics-reviewer`](.claude/agents/client/cli-ergonomics-reviewer.md)
+  to `.claude/agents/client/`: a Facta-Dev customization of the ei2
+  [`specialist-engineering`](https://facta.dev/products/ei2) methodology (MIT)
+  that audits a command's human-facing ergonomics — the `<module> <resource>
+  <verb>` grammar, prompts under pipes, help and discoverability, TTY
+  fallbacks and the terminal lifecycle guard — against `PLAYBOOK_CLI.md` §2,
+  §4 and §5 as Satisfied/Violated/Not-Applicable findings with quoted
+  evidence, a fabrication guardrail on ergonomics claims, the smallest fix per
+  finding and a BLOCK | PASS verdict; provenance recorded in
+  `.claude/agents/client/CREDITS.md`.
+
 ### Changed
 
 - Recorded the twenty-one-companion registry sweep: the cross-repo
