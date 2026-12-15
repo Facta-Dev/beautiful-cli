@@ -1,6 +1,6 @@
 {
   "name": "beautiful-cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Write, review, port, and enforce idiomatic cross-platform CLI and TUI tools on TypeScript + Node: three skills distilled from the facta CLI handbook, the POSIX CLI conventions, and the Ink documentation, plus a drop-in eslint config.",
   "license": "MIT",
   "author": {

@@ -9,7 +9,8 @@
     {
       "name": "beautiful-cli",
       "source": "./",
-      "description": "Skills that teach Claude to write, review, and port idiomatic CLI and TUI tools on TypeScript + Node, distilled from the facta CLI handbook, the POSIX conventions, and the Ink documentation, plus a drop-in eslint config."
+      "description": "Skills that teach Claude to write, review, and port idiomatic CLI and TUI tools on TypeScript + Node, distilled from the facta CLI handbook, the POSIX conventions, and the Ink documentation, plus a drop-in eslint config.",
+      "version": "0.1.2"
     }
   ]
 }
